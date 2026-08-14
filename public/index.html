@@ -1,222 +1,207 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="bn">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>GPS Freelancing JOBS</title>
-
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Arial,sans-serif;background:#f4f7fb;color:#172033}
-header{background:#071a32;color:white;padding:16px 5%;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:10}
-.logo{font-size:21px;font-weight:bold}
-.logo span{color:#63e61b}
-nav button{background:none;border:0;color:white;margin-left:12px;cursor:pointer;font-size:14px}
-.container{max-width:1100px;margin:auto;padding:25px 18px}
-.hero{background:linear-gradient(135deg,#061a38,#0c315e);color:white;border-radius:20px;padding:45px 25px;text-align:center}
-.hero h1{font-size:36px;margin-bottom:12px}
-.hero span{color:#63e61b}
-.hero p{font-size:17px;opacity:.9;margin-bottom:25px}
-.btn{background:#63e61b;color:#071a32;border:0;border-radius:9px;padding:13px 22px;font-weight:bold;cursor:pointer}
-.btn2{background:white;color:#071a32;margin-left:8px}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin:20px 0}
-.stat,.card{background:white;border-radius:14px;padding:20px;box-shadow:0 5px 20px #0000000b}
-.stat h2{margin-bottom:5px;color:#0877d1}
-.section-title{margin:28px 0 15px}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f4f7fb;color:#172033}
+button,input{font:inherit}
+button{cursor:pointer}
+.app{display:flex;min-height:100vh}
+.sidebar{width:250px;background:#071a32;color:#fff;padding:22px 14px;position:fixed;left:0;top:0;bottom:0}
+.logo{font-size:21px;font-weight:800;padding:10px 12px 28px}
+.logo span{color:#69e51d}
+.menu button{width:100%;background:transparent;color:#dce7f5;border:0;text-align:left;padding:13px 14px;border-radius:10px;margin:3px 0}
+.menu button:hover,.menu .active{background:#16365d;color:#69e51d}
+.main{margin-left:250px;width:calc(100% - 250px)}
+.top{height:70px;background:white;border-bottom:1px solid #e7ebf1;display:flex;align-items:center;justify-content:space-between;padding:0 25px;position:sticky;top:0;z-index:5}
+.search{width:45%;padding:11px 15px;border:1px solid #ddd;border-radius:10px}
+.user{display:flex;align-items:center;gap:10px}
+.avatar{width:40px;height:40px;border-radius:50%;background:#69e51d;display:grid;place-items:center;font-weight:bold}
+.content{padding:25px;max-width:1400px;margin:auto}
+.hero{background:linear-gradient(135deg,#071a32,#124b82);border-radius:20px;color:white;padding:30px;margin-bottom:20px}
+.hero h1{margin:0 0 8px;font-size:30px}
+.hero span{color:#69e51d}
+.hero button,.green{background:#69e51d;color:#071a32;border:0;border-radius:9px;padding:12px 18px;font-weight:bold}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
+.card{background:white;border-radius:15px;padding:20px;box-shadow:0 5px 20px #0000000a}
+.stat{font-size:26px;font-weight:800;margin-top:8px}
+.muted{color:#718096;font-size:13px}
+.blue{color:#0877d1}.greenText{color:#0a9d42}.orange{color:#e58b00}
+.section{margin-top:25px}
+.sectionHead{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
 .jobs{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
-.job h3{margin-bottom:8px}
-.price{color:#0a9d42;font-weight:bold;font-size:20px;margin:10px 0}
-.tag{display:inline-block;background:#eaf7ff;color:#0877d1;padding:5px 8px;border-radius:5px;font-size:12px}
-.dashboard{display:none}
-.login{display:none;max-width:430px;margin:40px auto}
-input{width:100%;padding:13px;margin:8px 0;border:1px solid #ddd;border-radius:8px}
-footer{background:#071a32;color:white;text-align:center;padding:25px;margin-top:40px}
-@media(max-width:750px){
-.stats{grid-template-columns:repeat(2,1fr)}
-.jobs{grid-template-columns:1fr}
-.hero h1{font-size:28px}
-nav button{margin-left:4px}
+.job h3{margin:10px 0 7px}
+.tag{display:inline-block;background:#eaf7ff;color:#0877d1;padding:5px 8px;border-radius:6px;font-size:12px}
+.price{font-size:21px;font-weight:bold;color:#0a9d42;margin:12px 0}
+.job button{background:#071a32;color:white;border:0;border-radius:8px;padding:10px 15px}
+.list{display:grid;gap:10px}
+.row{background:white;padding:15px;border-radius:12px;display:flex;justify-content:space-between;align-items:center}
+.badge{padding:5px 9px;border-radius:20px;font-size:12px;background:#fff3d6;color:#9a6900}
+.notice{padding:12px;border-bottom:1px solid #eee}
+.page{display:none}
+.page.active{display:block}
+.ref{background:linear-gradient(135deg,#152d4e,#0d7546);color:white}
+footer{text-align:center;padding:30px;color:#718096}
+@media(max-width:900px){
+.sidebar{width:70px;padding:15px 8px}
+.logo{font-size:0;text-align:center}
+.logo:first-letter{font-size:22px}
+.menu button{font-size:0;text-align:center}
+.menu button:first-letter{font-size:20px}
+.main{margin-left:70px;width:calc(100% - 70px)}
+.cards{grid-template-columns:repeat(2,1fr)}
+.jobs{grid-template-columns:1fr 1fr}
+}
+@media(max-width:600px){
+.top{padding:0 12px}
+.search{width:55%}
+.content{padding:15px}
+.cards,.jobs{grid-template-columns:1fr}
+.hero h1{font-size:24px}
 }
 </style>
 </head>
 
 <body>
+<div class="app">
 
-<header>
+<aside class="sidebar">
 <div class="logo">GPS <span>Freelancing JOBS</span></div>
-<nav>
-<button onclick="home()">Home</button>
-<button onclick="showJobs()">Jobs</button>
-<button onclick="showLogin()">Login</button>
-</nav>
+<div class="menu">
+<button class="active" onclick="page('dashboard',this)">🏠 Dashboard</button>
+<button onclick="page('jobs',this)">💼 Find Jobs</button>
+<button onclick="page('myjobs',this)">📋 My Jobs</button>
+<button onclick="page('submitted',this)">📤 Submitted Work</button>
+<button onclick="page('wallet',this)">👛 Wallet</button>
+<button onclick="page('earnings',this)">📈 Earnings</button>
+<button onclick="page('withdraw',this)">💳 Withdraw</button>
+<button onclick="page('referral',this)">🎁 Referral</button>
+<button onclick="page('leaderboard',this)">🏆 Leaderboard</button>
+<button onclick="page('notifications',this)">🔔 Notifications</button>
+<button onclick="page('settings',this)">⚙️ Settings</button>
+<button onclick="page('support',this)">🆘 Support</button>
+</div>
+</aside>
+
+<main class="main">
+<header class="top">
+<input class="search" id="search" placeholder="🔎 Search tasks, categories..." oninput="searchJobs()">
+<div class="user"><span>🔔</span><div class="avatar">SK</div><b>Shishir Kumar</b></div>
 </header>
 
-<main id="homePage">
-<div class="container">
+<div class="content">
 
-<section class="hero">
-<h1>Welcome to <span>GPS Freelancing JOBS</span></h1>
-<p>Small Tasks • Real Opportunities • Build Your Future</p>
-<button class="btn" onclick="showJobs()">Find Jobs</button>
-<button class="btn btn2" onclick="showLogin()">Join Now</button>
+<!-- DASHBOARD -->
+<section id="dashboard" class="page active">
+<div class="hero">
+<h1>Welcome back, <span>Shishir Kumar</span> 👋</h1>
+<p>Small Tasks • Quick Approval • Instant Earnings</p>
+<button onclick="page('jobs')">Find Jobs Now →</button>
+</div>
+
+<div class="cards">
+<div class="card">💰<div class="stat">৳1,250</div><p class="muted">Available Balance</p></div>
+<div class="card">📈<div class="stat">৳65,620</div><p class="muted">Total Earnings</p></div>
+<div class="card">✅<div class="stat">128</div><p class="muted">Completed Jobs</p></div>
+<div class="card">⏳<div class="stat">৳6,820</div><p class="muted">Pending Earnings</p></div>
+</div>
+
+<div class="section">
+<div class="sectionHead"><h2>🔔 Notifications</h2><button onclick="page('notifications')">View All</button></div>
+<div class="card">
+<div class="notice">✅ Your work has been approved. <span class="muted">2 min ago</span></div>
+<div class="notice">⏳ Your work is under review. <span class="muted">10 min ago</span></div>
+<div class="notice">🎁 You have received a bonus! <span class="muted">1 hour ago</span></div>
+</div>
+</div>
+
+<div class="section">
+<div class="sectionHead"><h2>🔥 Popular Categories</h2></div>
+<div class="cards">
+<div class="card">▶️ <b>YouTube</b><p class="muted">85+ tasks</p></div>
+<div class="card">📘 <b>Facebook</b><p class="muted">115+ tasks</p></div>
+<div class="card">📸 <b>Instagram</b><p class="muted">60+ tasks</p></div>
+<div class="card">🎵 <b>TikTok</b><p class="muted">45+ tasks</p></div>
+</div>
+</div>
 </section>
 
-<div class="stats">
-<div class="stat"><h2>1,250+</h2><p>Members</p></div>
-<div class="stat"><h2>320+</h2><p>Jobs</p></div>
-<div class="stat"><h2>৳85K+</h2><p>Paid Out</p></div>
-<div class="stat"><h2>24/7</h2><p>Support</p></div>
-</div>
+<!-- JOBS -->
+<section id="jobs" class="page">
+<h1>💼 Find Jobs</h1>
+<p class="muted">Choose a task and start earning.</p><br>
+<div class="jobs" id="jobList">
 
-<h2 class="section-title">Available Jobs</h2>
+<div class="card job"><span class="tag">YouTube</span><h3>Subscribe My YouTube Channel</h3><p>Easy 1 min work</p><div class="price">৳10.00</div><button onclick="apply('Subscribe My YouTube Channel')">Apply Now</button></div>
 
-<div class="jobs">
+<div class="card job"><span class="tag">Facebook</span><h3>Like Facebook Page</h3><p>Easy 1 min work</p><div class="price">৳8.00</div><button onclick="apply('Like Facebook Page')">Apply Now</button></div>
 
-<div class="card job">
-<span class="tag">Data Entry</span>
-<h3>Simple Data Entry</h3>
-<p>Enter provided information into a form.</p>
-<div class="price">৳25</div>
-<button class="btn" onclick="showLogin()">Apply Now</button>
-</div>
+<div class="card job"><span class="tag">Instagram</span><h3>Follow Instagram Account</h3><p>Easy 1 min work</p><div class="price">৳8.00</div><button onclick="apply('Follow Instagram Account')">Apply Now</button></div>
 
-<div class="card job">
-<span class="tag">Research</span>
-<h3>Web Research</h3>
-<p>Find basic information from websites.</p>
-<div class="price">৳30</div>
-<button class="btn" onclick="showLogin()">Apply Now</button>
-</div>
+<div class="card job"><span class="tag">TikTok</span><h3>Watch TikTok Video & Like</h3><p>Medium 2 min work</p><div class="price">৳12.00</div><button onclick="apply('Watch TikTok Video & Like')">Apply Now</button></div>
 
-<div class="card job">
-<span class="tag">Video</span>
-<h3>Short Video Editing</h3>
-<p>Basic cuts, text and simple effects.</p>
-<div class="price">৳60</div>
-<button class="btn" onclick="showLogin()">Apply Now</button>
-</div>
+<div class="card job"><span class="tag">Data Entry</span><h3>Copy Paste Work</h3><p>Medium 3 min work</p><div class="price">৳15.00</div><button onclick="apply('Copy Paste Work')">Apply Now</button></div>
 
-<div class="card job">
-<span class="tag">Writing</span>
-<h3>Transcription</h3>
-<p>Convert short audio into text.</p>
-<div class="price">৳40</div>
-<button class="btn" onclick="showLogin()">Apply Now</button>
-</div>
-
-<div class="card job">
-<span class="tag">Social Media</span>
-<h3>Social Media Task</h3>
-<p>Complete simple social media tasks.</p>
-<div class="price">৳20</div>
-<button class="btn" onclick="showLogin()">Apply Now</button>
-</div>
-
-<div class="card job">
-<span class="tag">Design</span>
-<h3>Simple Canva Design</h3>
-<p>Create a basic social media design.</p>
-<div class="price">৳50</div>
-<button class="btn" onclick="showLogin()">Apply Now</button>
-</div>
+<div class="card job"><span class="tag">Design</span><h3>Simple Canva Design</h3><p>Easy 5 min work</p><div class="price">৳25.00</div><button onclick="apply('Simple Canva Design')">Apply Now</button></div>
 
 </div>
+</section>
+
+<!-- OTHER PAGES -->
+<section id="myjobs" class="page"><h1>📋 My Jobs</h1><div class="section list"><div class="row"><b>Subscribe My YouTube Channel</b><span class="badge">Completed</span></div><div class="row"><b>Like Facebook Page</b><span class="badge">Under Review</span></div></div></section>
+
+<section id="submitted" class="page"><h1>📤 Submitted Work</h1><div class="card"><h3>Submit your completed task</h3><p class="muted">Your submitted work will appear here for review.</p><br><button class="green" onclick="alert('Submission form will be connected to the backend next.')">＋ Submit Work</button></div></section>
+
+<section id="wallet" class="page"><h1>👛 My Wallet</h1><div class="cards"><div class="card"><span class="muted">Available Balance</span><div class="stat greenText">৳1,250.00</div></div><div class="card"><span class="muted">Pending</span><div class="stat orange">৳6,820.00</div></div></div></section>
+
+<section id="earnings" class="page"><h1>📈 Earnings</h1><div class="card"><h2>৳65,620.00</h2><p class="muted">Total earnings</p><br><div class="row">Completed Tasks <b>128</b></div><div class="row">Approved Earnings <b>৳58,800</b></div></div></section>
+
+<section id="withdraw" class="page"><h1>💳 Withdraw</h1><div class="card"><h3>Available: ৳1,250.00</h3><br><input id="withdrawAmount" placeholder="Amount (৳)"><input placeholder="bKash / Nagad number"><button class="green" onclick="withdraw()">Request Withdrawal</button></div></section>
+
+<section id="referral" class="page"><div class="card ref"><h1>🎁 Refer & Earn</h1><p>Invite friends and earn commission.</p><h2>10% Commission</h2><br><button class="green" onclick="alert('Referral link copied!')">Invite Now →</button></div></section>
+
+<section id="leaderboard" class="page"><h1>🏆 Top Earners</h1><div class="list"><div class="row">🥇 Rahat Hossain <b>৳25,680</b></div><div class="row">🥈 Mim Akter <b>৳18,750</b></div><div class="row">🥉 Jahid Hasan <b>৳15,230</b></div><div class="row">4️⃣ Shishir Kumar <b>৳5,620</b></div></div></section>
+
+<section id="notifications" class="page"><h1>🔔 Notifications</h1><div class="card"><div class="notice">🎁 You have received a bonus!</div><div class="notice">💼 New job available in YouTube category.</div><div class="notice">✅ Your work has been approved.</div></div></section>
+
+<section id="settings" class="page"><h1>⚙️ Settings</h1><div class="card"><h3>Profile Settings</h3><input value="Shishir Kumar"><input value="example@email.com"><button class="green" onclick="alert('Settings saved!')">Save Changes</button></div></section>
+
+<section id="support" class="page"><h1>🆘 Support</h1><div class="card"><h3>Need Help?</h3><p>Contact GPS Freelancing JOBS Support.</p><br><button class="green" onclick="alert('Support ticket opened!')">Contact Support</button></div></section>
+
+<footer>© 2026 GPS Freelancing JOBS • Terms • Privacy • Contact</footer>
+
 </div>
 </main>
-
-<section id="loginPage" class="login">
-<div class="card">
-<h2 id="formTitle">Login</h2>
-<p style="margin:8px 0 15px">Access your GPS Freelancing JOBS account</p>
-
-<input id="name" placeholder="Full Name" style="display:none">
-<input id="email" type="email" placeholder="Email or Phone">
-<input id="password" type="password" placeholder="Password">
-
-<button class="btn" style="width:100%;margin-top:10px" onclick="login()">Continue</button>
-
-<p style="text-align:center;margin-top:15px">
-<span id="switchText">Don't have an account?</span>
-<button onclick="toggleForm()" style="border:0;background:none;color:#0877d1;cursor:pointer">Register</button>
-</p>
 </div>
-</section>
-
-<section id="dashboard" class="dashboard">
-<div class="container">
-
-<div class="hero">
-<h1>Hello, <span id="userName">Member</span> 👋</h1>
-<p>Your GPS Freelancing JOBS Dashboard</p>
-</div>
-
-<div class="stats">
-<div class="stat"><h2>৳0</h2><p>Available Balance</p></div>
-<div class="stat"><h2>0</h2><p>Completed Jobs</p></div>
-<div class="stat"><h2>0</h2><p>Pending Jobs</p></div>
-<div class="stat"><h2>৳0</h2><p>Total Earned</p></div>
-</div>
-
-<div class="card">
-<h2>Quick Actions</h2>
-<br>
-<button class="btn" onclick="showJobs()">Browse Jobs</button>
-<button class="btn" onclick="alert('Withdraw feature will be connected to the server later.')">Withdraw</button>
-</div>
-
-</div>
-</section>
-
-<footer>
-<p>© 2026 GPS Freelancing JOBS</p>
-<p style="margin-top:7px">Small Tasks • Big Opportunities</p>
-</footer>
 
 <script>
-let registerMode=false;
-
-function home(){
-document.getElementById("homePage").style.display="block";
-document.getElementById("loginPage").style.display="none";
-document.getElementById("dashboard").style.display="none";
+function page(id,btn){
+document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+document.querySelectorAll('.menu button').forEach(x=>x.classList.remove('active'));
+if(btn)btn.classList.add('active');
 window.scrollTo(0,0);
 }
 
-function showJobs(){
-home();
-document.querySelector(".jobs").scrollIntoView({behavior:"smooth"});
+function apply(job){
+alert("✅ Job selected: "+job+"\n\nপরের ধাপে আমরা এটাকে সত্যিকারের Apply + Submit Work সিস্টেমের সাথে যুক্ত করব।");
 }
 
-function showLogin(){
-document.getElementById("homePage").style.display="none";
-document.getElementById("dashboard").style.display="none";
-document.getElementById("loginPage").style.display="block";
-window.scrollTo(0,0);
+function withdraw(){
+let a=document.getElementById("withdrawAmount").value;
+if(!a){alert("⚠️ Amount দিন");return}
+alert("💳 Withdrawal request received: ৳"+a+"\n\nBackend যুক্ত করার পর এটি সত্যিকারের request হবে।");
 }
 
-function toggleForm(){
-registerMode=!registerMode;
-document.getElementById("formTitle").innerText=registerMode?"Register":"Login";
-document.getElementById("name").style.display=registerMode?"block":"none";
-document.getElementById("switchText").innerText=registerMode?"Already have an account?":"Don't have an account?";
-}
-
-function login(){
-let email=document.getElementById("email").value;
-let password=document.getElementById("password").value;
-let name=document.getElementById("name").value;
-
-if(!email || !password || (registerMode && !name)){
-alert("Please fill in all required fields.");
-return;
-}
-
-document.getElementById("userName").innerText=registerMode?name:"Member";
-document.getElementById("loginPage").style.display="none";
-document.getElementById("dashboard").style.display="block";
-window.scrollTo(0,0);
+function searchJobs(){
+let q=document.getElementById("search").value.toLowerCase();
+document.querySelectorAll(".job").forEach(j=>{
+j.style.display=j.innerText.toLowerCase().includes(q)?"block":"none";
+});
 }
 </script>
-
 </body>
 </html>
