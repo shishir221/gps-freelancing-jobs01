@@ -1,1 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GPS Freelancing JOBS</title>
 
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#f4f7fb;color:#172033}
+header{background:#071a32;color:white;padding:16px 5%;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:10}
+.logo{font-size:21px;font-weight:bold}
+.logo span{color:#63e61b}
+nav button{background:none;border:0;color:white;margin-left:12px;cursor:pointer;font-size:14px}
+.container{max-width:1100px;margin:auto;padding:25px 18px}
+.hero{background:linear-gradient(135deg,#061a38,#0c315e);color:white;border-radius:20px;padding:45px 25px;text-align:center}
+.hero h1{font-size:36px;margin-bottom:12px}
+.hero span{color:#63e61b}
+.hero p{font-size:17px;opacity:.9;margin-bottom:25px}
+.btn{background:#63e61b;color:#071a32;border:0;border-radius:9px;padding:13px 22px;font-weight:bold;cursor:pointer}
+.btn2{background:white;color:#071a32;margin-left:8px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin:20px 0}
+.stat,.card{background:white;border-radius:14px;padding:20px;box-shadow:0 5px 20px #0000000b}
+.stat h2{margin-bottom:5px;color:#0877d1}
+.section-title{margin:28px 0 15px}
+.jobs{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.job h3{margin-bottom:8px}
+.price{color:#0a9d42;font-weight:bold;font-size:20px;margin:10px 0}
+.tag{display:inline-block;background:#eaf7ff;color:#0877d1;padding:5px 8px;border-radius:5px;font-size:12px}
+.dashboard{display:none}
+.login{display:none;max-width:430px;margin:40px auto}
+input{width:100%;padding:13px;margin:8px 0;border:1px solid #ddd;border-radius:8px}
+footer{background:#071a32;color:white;text-align:center;padding:25px;margin-top:40px}
+@media(max-width:750px){
+.stats{grid-template-columns:repeat(2,1fr)}
+.jobs{grid-template-columns:1fr}
+.hero h1{font-size:28px}
+nav button{margin-left:4px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo">GPS <span>Freelancing JOBS</span></div>
+<nav>
+<button onclick="home()">Home</button>
+<button onclick="showJobs()">Jobs</button>
+<button onclick="showLogin()">Login</button>
+</nav>
+</header>
+
+<main id="homePage">
+<div class="container">
+
+<section class="hero">
+<h1>Welcome to <span>GPS Freelancing JOBS</span></h1>
+<p>Small Tasks • Real Opportunities • Build Your Future</p>
+<button class="btn" onclick="showJobs()">Find Jobs</button>
+<button class="btn btn2" onclick="showLogin()">Join Now</button>
+</section>
+
+<div class="stats">
+<div class="stat"><h2>1,250+</h2><p>Members</p></div>
+<div class="stat"><h2>320+</h2><p>Jobs</p></div>
+<div class="stat"><h2>৳85K+</h2><p>Paid Out</p></div>
+<div class="stat"><h2>24/7</h2><p>Support</p></div>
+</div>
+
+<h2 class="section-title">Available Jobs</h2>
+
+<div class="jobs">
+
+<div class="card job">
+<span class="tag">Data Entry</span>
+<h3>Simple Data Entry</h3>
+<p>Enter provided information into a form.</p>
+<div class="price">৳25</div>
+<button class="btn" onclick="showLogin()">Apply Now</button>
+</div>
+
+<div class="card job">
+<span class="tag">Research</span>
+<h3>Web Research</h3>
+<p>Find basic information from websites.</p>
+<div class="price">৳30</div>
+<button class="btn" onclick="showLogin()">Apply Now</button>
+</div>
+
+<div class="card job">
+<span class="tag">Video</span>
+<h3>Short Video Editing</h3>
+<p>Basic cuts, text and simple effects.</p>
+<div class="price">৳60</div>
+<button class="btn" onclick="showLogin()">Apply Now</button>
+</div>
+
+<div class="card job">
+<span class="tag">Writing</span>
+<h3>Transcription</h3>
+<p>Convert short audio into text.</p>
+<div class="price">৳40</div>
+<button class="btn" onclick="showLogin()">Apply Now</button>
+</div>
+
+<div class="card job">
+<span class="tag">Social Media</span>
+<h3>Social Media Task</h3>
+<p>Complete simple social media tasks.</p>
+<div class="price">৳20</div>
+<button class="btn" onclick="showLogin()">Apply Now</button>
+</div>
+
+<div class="card job">
+<span class="tag">Design</span>
+<h3>Simple Canva Design</h3>
+<p>Create a basic social media design.</p>
+<div class="price">৳50</div>
+<button class="btn" onclick="showLogin()">Apply Now</button>
+</div>
+
+</div>
+</div>
+</main>
+
+<section id="loginPage" class="login">
+<div class="card">
+<h2 id="formTitle">Login</h2>
+<p style="margin:8px 0 15px">Access your GPS Freelancing JOBS account</p>
+
+<input id="name" placeholder="Full Name" style="display:none">
+<input id="email" type="email" placeholder="Email or Phone">
+<input id="password" type="password" placeholder="Password">
+
+<button class="btn" style="width:100%;margin-top:10px" onclick="login()">Continue</button>
+
+<p style="text-align:center;margin-top:15px">
+<span id="switchText">Don't have an account?</span>
+<button onclick="toggleForm()" style="border:0;background:none;color:#0877d1;cursor:pointer">Register</button>
+</p>
+</div>
+</section>
+
+<section id="dashboard" class="dashboard">
+<div class="container">
+
+<div class="hero">
+<h1>Hello, <span id="userName">Member</span> 👋</h1>
+<p>Your GPS Freelancing JOBS Dashboard</p>
+</div>
+
+<div class="stats">
+<div class="stat"><h2>৳0</h2><p>Available Balance</p></div>
+<div class="stat"><h2>0</h2><p>Completed Jobs</p></div>
+<div class="stat"><h2>0</h2><p>Pending Jobs</p></div>
+<div class="stat"><h2>৳0</h2><p>Total Earned</p></div>
+</div>
+
+<div class="card">
+<h2>Quick Actions</h2>
+<br>
+<button class="btn" onclick="showJobs()">Browse Jobs</button>
+<button class="btn" onclick="alert('Withdraw feature will be connected to the server later.')">Withdraw</button>
+</div>
+
+</div>
+</section>
+
+<footer>
+<p>© 2026 GPS Freelancing JOBS</p>
+<p style="margin-top:7px">Small Tasks • Big Opportunities</p>
+</footer>
+
+<script>
+let registerMode=false;
+
+function home(){
+document.getElementById("homePage").style.display="block";
+document.getElementById("loginPage").style.display="none";
+document.getElementById("dashboard").style.display="none";
+window.scrollTo(0,0);
+}
+
+function showJobs(){
+home();
+document.querySelector(".jobs").scrollIntoView({behavior:"smooth"});
+}
+
+function showLogin(){
+document.getElementById("homePage").style.display="none";
+document.getElementById("dashboard").style.display="none";
+document.getElementById("loginPage").style.display="block";
+window.scrollTo(0,0);
+}
+
+function toggleForm(){
+registerMode=!registerMode;
+document.getElementById("formTitle").innerText=registerMode?"Register":"Login";
+document.getElementById("name").style.display=registerMode?"block":"none";
+document.getElementById("switchText").innerText=registerMode?"Already have an account?":"Don't have an account?";
+}
+
+function login(){
+let email=document.getElementById("email").value;
+let password=document.getElementById("password").value;
+let name=document.getElementById("name").value;
+
+if(!email || !password || (registerMode && !name)){
+alert("Please fill in all required fields.");
+return;
+}
+
+document.getElementById("userName").innerText=registerMode?name:"Member";
+document.getElementById("loginPage").style.display="none";
+document.getElementById("dashboard").style.display="block";
+window.scrollTo(0,0);
+}
+</script>
+
+</body>
+</html>
